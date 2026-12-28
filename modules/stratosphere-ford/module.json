@@ -6,13 +6,13 @@
   "description": "Standalone Stratosphere lateral and longitudinal controller for Ford and Lincoln with native 100 Hz CD6 Panda safety, Lincoln Aviator MK2 and Navigator MK4 support, natural 10-speed ICE shifting, set-speed PID hold, and Mach-E/Lightning EV braking.",
   "notes": "Experimental vehicle port for StarPilot testing. Preserves stock BluePilot Curvature, BluePilot Angle, and StarPilot Controller unchanged (including original StarPilot defaults) and adds Stratosphere as an opt-in 4th choice under Galaxy -> Ford Controller. Selecting Stratosphere enables standalone Stratosphere lateral (with native 100 Hz CD6 Panda safety on Aviator MK2 and Explorer MK6) and standalone Stratosphere longitudinal. Includes signed AGNOS Panda firmware receipts for C3, C3 paired, C3X, and C4. To revert, switch Ford Controller back to StarPilot or BluePilot and Vehicle Settings back to Auto, disable or uninstall this module while parked, and restart.",
   "experimental": true,
-  "base": "8ec6264df44fe39342ca7e9900a5eaacced56221",
+  "base": "6cd6599c82dfbb435310d2e17209fa5ba223c8fd",
   "requires": {
     "opendbc_repo/opendbc/car/ford/aol.py": "f92d3f522160ac8ef01b38c867709a004302710f",
     "opendbc_repo/opendbc/car/ford/carcontroller.py": "8e9cd9ed7523b3d05f93e977e9fa19f23aa785c3",
     "opendbc_repo/opendbc/car/ford/carstate.py": "296b8752aef0ff72b02a0a9394607fd40e070a47",
     "opendbc_repo/opendbc/car/ford/discovery.py": "f86fe467f16a7fe8a5486b50f37901253f47c15c",
-    "opendbc_repo/opendbc/car/ford/fingerprints.py": "22199d98408a63cc93aa0c1a121809c9c71345f8",
+    "opendbc_repo/opendbc/car/ford/fingerprints.py": "3acfe68bdf88248952df46990d07f784dcdd0ec2",
     "opendbc_repo/opendbc/car/ford/fordcan.py": "89123443810f55d644d6d06b90cb7ac0fcab4293",
     "opendbc_repo/opendbc/car/ford/interface.py": "05ade4e48bf8861666cc8f7ac3a75ffe44cde3be",
     "opendbc_repo/opendbc/car/ford/radar_interface.py": "80c9319ce88073072c8f05a6f901ec786165eefb",
@@ -23,7 +23,7 @@
     "opendbc_repo/opendbc/safety/modes/ford_param.h": "b82e02f2904857e606177caffb0236bce448a8cc",
     "openpilot/selfdrive/car/card.py": "5728d9257706b90ff12e09fda1946f6a1b63b8a8",
     "openpilot/selfdrive/controls/lib/longcontrol.py": "e17e92cc6dbceacf2ca24c750830ab2c16b3768c",
-    "openpilot/selfdrive/controls/lib/longitudinal_planner.py": "80f0f77eb29b2553858c28845d0062c0cfe7b5d6",
+    "openpilot/selfdrive/controls/lib/longitudinal_planner.py": "082a747923986b228c4b449919d862801ac39ebb",
     "openpilot/starpilot/car/ford/bluepilot.py": "b65060dc2df5695bb503f9a91dc7d11eb0125534",
     "openpilot/starpilot/car/ford/controller_selection.py": "1520983a552121b3f56b149c1fffd576cfb9a630"
   },
@@ -47,9 +47,9 @@
     ],
     "dashcam": false,
     "firmware": {
-      "panda": "644aeefc29c871419e37bfaeef68ec907fb2d776837fc0299d0e6550d3deeb13",
-      "panda_h7": "f60160a7773ac76d80c8161ed5214ad41e92b01a5889ff5c6b4ad3297e5eec3b",
-      "panda_paired": "10ab823cc6f01cd3260060db80f46901fc2269009c4eec6288b918b08487f26f"
+      "panda": "14e32b944c70902b5a85d8b1dbc0ac1b595f724c9822e331a7f89d26d8e5019a",
+      "panda_h7": "a1a23b22fcf2480d8be142604c0e7bee3e712cf367bf56f341423ec7a9c2dc72",
+      "panda_paired": "a24ae6dd2cf8001194c878da62eb4ae736d56e323f65bf235ea107e301277fd1"
     }
   },
   "settings": [
