@@ -1,0 +1,427 @@
+{
+  "format": 4,
+  "name": "AviatorPilot ZeroG",
+  "modules": [
+    {
+      "id": "aviator-ford",
+      "name": "AviatorPilot Ford & Lincoln",
+      "version": "1.0.0",
+      "author": "DuskyProjects",
+      "description": "Stratosphere lateral steering, Lincoln Aviator MK2 and Navigator MK4 support, natural 10-speed Ford ICE acceleration envelope, exact set-speed hold, Mach-E and Lightning regen-first braking, and Nexteer EPS health protection using stock StarPilot Panda firmware.",
+      "notes": "Experimental vehicle port for Ford and Lincoln angle-steering models on StarPilot testing. Uses stock StarPilot Panda firmware (20 Hz safety, no Panda board reflash). Includes Ford-gated shared replacements in longcontrol.py and longitudinal_planner.py that leave non-Ford vehicles on stock StarPilot behavior. Configure options under Galaxy -> Settings -> ZeroG -> AviatorPilot Ford & Lincoln and restart while parked. To revert, switch Vehicle Settings back to Auto, disable or uninstall this module, and restart while parked.",
+      "experimental": true,
+      "base": "8ec6264df44fe39342ca7e9900a5eaacced56221",
+      "requires": {
+        "opendbc_repo/opendbc/car/ford/carcontroller.py": "8e9cd9ed7523b3d05f93e977e9fa19f23aa785c3",
+        "opendbc_repo/opendbc/car/ford/carstate.py": "296b8752aef0ff72b02a0a9394607fd40e070a47",
+        "opendbc_repo/opendbc/car/ford/discovery.py": "f86fe467f16a7fe8a5486b50f37901253f47c15c",
+        "opendbc_repo/opendbc/car/ford/fingerprints.py": "22199d98408a63cc93aa0c1a121809c9c71345f8",
+        "opendbc_repo/opendbc/car/ford/fordcan.py": "89123443810f55d644d6d06b90cb7ac0fcab4293",
+        "opendbc_repo/opendbc/car/ford/interface.py": "05ade4e48bf8861666cc8f7ac3a75ffe44cde3be",
+        "opendbc_repo/opendbc/car/ford/radar_interface.py": "80c9319ce88073072c8f05a6f901ec786165eefb",
+        "opendbc_repo/opendbc/car/ford/values.py": "6645862aee1e88bebb581f82ec614917fa81a266",
+        "opendbc_repo/opendbc/car/torque_data/override.toml": "a9c04f721dcb9acc4061d3ba4f3f72e7a6276488",
+        "opendbc_repo/opendbc/dbc/ford_lincoln_base_pt.dbc": "56c174be142d33d98fedd2df3113e6ad42da273f",
+        "openpilot/selfdrive/controls/lib/longcontrol.py": "e17e92cc6dbceacf2ca24c750830ab2c16b3768c",
+        "openpilot/selfdrive/controls/lib/longitudinal_planner.py": "80f0f77eb29b2553858c28845d0062c0cfe7b5d6",
+        "openpilot/starpilot/car/ford/bluepilot.py": "b65060dc2df5695bb503f9a91dc7d11eb0125534",
+        "openpilot/starpilot/car/ford/controller_selection.py": "1520983a552121b3f56b149c1fffd576cfb9a630",
+        "openpilot/starpilot/car/ford/starpilot_controller.py": "c2ce57f9b4eee87f99c9954dd35b481e1ac0591e"
+      },
+      "port": {
+        "platforms": [
+          "LINCOLN_AVIATOR_MK2",
+          "LINCOLN_NAVIGATOR_MK4",
+          "FORD_EXPLORER_MK6",
+          "FORD_MUSTANG_MACH_E_MK1",
+          "FORD_F_150_LIGHTNING_MK1",
+          "FORD_F_150_MK14",
+          "FORD_EXPEDITION_MK4",
+          "FORD_RANGER_MK2",
+          "FORD_ESCAPE_MK4_5",
+          "FORD_ESCAPE_MK4",
+          "FORD_BRONCO_SPORT_MK1",
+          "FORD_MAVERICK_MK1",
+          "FORD_FOCUS_MK4",
+          "FORD_EDGE_MK2",
+          "FORD_MONDEO_MK5"
+        ],
+        "dashcam": false,
+        "firmware": {}
+      },
+      "settings": [
+        {
+          "id": "stratosphere_enabled",
+          "type": "toggle",
+          "label": "Stratosphere steering controller",
+          "default": true,
+          "description": "Use the unified Stratosphere FOPDT physics steering controller on supported Ford and Lincoln angle platforms."
+        },
+        {
+          "id": "ice_non_wot_envelope",
+          "type": "toggle",
+          "label": "Ford ICE non-WOT shift envelope",
+          "default": true,
+          "description": "Keep 10R60 and 10R80 gas transmissions inside a natural non-WOT acceleration curve for smooth upshifts."
+        },
+        {
+          "id": "ev_regen_first",
+          "type": "toggle",
+          "label": "Ford EV regen-first braking",
+          "default": true,
+          "description": "Use the full stock-safe motor regen band before asserting friction brakes on Mach-E and F-150 Lightning."
+        },
+        {
+          "id": "manual_turn_coast",
+          "type": "toggle",
+          "label": "Zero-brake manual turn coast",
+          "default": true,
+          "description": "Release throttle to neutral coast and yield EPS smoothly when making sharp manual turns."
+        },
+        {
+          "id": "aviator_autotune",
+          "type": "toggle",
+          "label": "Bounded steering AutoTune",
+          "default": true,
+          "description": "Allow online FOPDT steering AutoTune within conservative platform bounds when StarPilot learning is on."
+        },
+        {
+          "id": "steering_feel_pct",
+          "type": "slider",
+          "label": "Steering gain trim (%)",
+          "min": 88,
+          "max": 112,
+          "step": 1,
+          "default": 100,
+          "description": "Fine-tune Stratosphere steering lookahead gain from 88% to 112%."
+        },
+        {
+          "id": "angle_smoothing_pct",
+          "type": "slider",
+          "label": "Angle smoothing strength (%)",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 40,
+          "description": "Command-path anti-weave damping strength on Ford angle steering (0% disables smoothing)."
+        }
+      ],
+      "files": [
+        {
+          "path": "opendbc_repo/opendbc/car/ford/carcontroller.py",
+          "size": 52531,
+          "sha256": "e7b42cbb5e05e0088a8ac74b9c0c6301f54f6de1a82e41d74a1d785a10f03270"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/carstate.py",
+          "size": 18915,
+          "sha256": "e7cf767213003a2b6cfb0bab4fa844ccdaff76925d8646553677ccbfab640dfb"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/discovery.py",
+          "size": 5939,
+          "sha256": "c9b210e575cf5815cd71edd600efbb87420f549b42e4308db2b7ebaf458f23ec"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/fingerprints.py",
+          "size": 16365,
+          "sha256": "6ccf354ac874195e8e0af48c752a5d666c9c78f9cf22445b619d504e40114b7a"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/fordcan.py",
+          "size": 15664,
+          "sha256": "ce73e990f3a53b26f4dd6fa02e83cf012a35766a96f1687b05ad45664327c541"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/interface.py",
+          "size": 9297,
+          "sha256": "fd511834eea050fcac8b412955b228d30f3457ba7691c5f67f8c365974b14b0d"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/radar_interface.py",
+          "size": 22941,
+          "sha256": "f765e2aed339cf5c183e62465fb102fcced6bc0b29b82aa39fcc30f18cf43ecf"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/values.py",
+          "size": 16854,
+          "sha256": "f68ec804de38063db09b6423e5507a55b1a7e7d82c895904e4cf260390dfe31c"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/torque_data/override.toml",
+          "size": 6732,
+          "sha256": "9efa6ee692460b4fbf78e85945c21c6f658067ebafb9e4b4f2bbb50a0b51b23e"
+        },
+        {
+          "path": "opendbc_repo/opendbc/dbc/ford_lincoln_base_pt.dbc",
+          "size": 807649,
+          "sha256": "7dab360a77b1379ada3dd4606d00898a792be9409f3a19d3fbae154ed88c212f"
+        },
+        {
+          "path": "openpilot/selfdrive/controls/lib/longcontrol.py",
+          "size": 9232,
+          "sha256": "4bb99156c1ddac8c0242de916fc3d9ed4b95ca41895aa7772e2770b7bd6601e1"
+        },
+        {
+          "path": "openpilot/selfdrive/controls/lib/longitudinal_planner.py",
+          "size": 56355,
+          "sha256": "356e8f596cf83a0593e995b13a7065109a7dfbc84434d60fa6b18e874a2fc8ea"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/angle_smoothing.py",
+          "size": 6058,
+          "sha256": "218e9d0da0f53b0b4d728a1cccdf0553ebae15ca938d0d01c5995a8b877204d3"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/aviator_autotune.py",
+          "size": 44225,
+          "sha256": "433df1a2d95ac15bd02a0722ffcd394a854b03c4b7a5598c949a157c9d57972d"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/aviator_nextgen_control.py",
+          "size": 43181,
+          "sha256": "9f30fa1168fc7b341c03a5d3e751cb0791844a5daff275967c4052243d960c6f"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/bluepilot.py",
+          "size": 40784,
+          "sha256": "36af915c348a4d60ccdd44a4183a1e1deff648b14699bbea8a39031b692c793c"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/controller_selection.py",
+          "size": 1142,
+          "sha256": "3635b1afbf4a074affd067594203721cca32d3c84fcbf1d4c2a854957a0def77"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/starpilot_controller.py",
+          "size": 55634,
+          "sha256": "87f4c2f19c748973bd535882c6aa9b828cbd1965bd446b91a3f1590a43f5b0c0"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/stratosphere_controller.py",
+          "size": 75974,
+          "sha256": "8d4c8676e1d8400e35d730c336a3a1091c330db47d6316ccaa7151782ffbe159"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/zerog_prefs.py",
+          "size": 1895,
+          "sha256": "8780a1be5114ca07a396724edf19cbb2fba56dd7baf21f0e1fec8d0cc140e38c"
+        }
+      ]
+    },
+    {
+      "id": "stratosphere-emblem",
+      "name": "Stratosphere Emblem",
+      "version": "1.0.0",
+      "author": "DuskyProjects",
+      "description": "Stratosphere Night onroad colors paired with the AviatorPilot winged-comma emblem sticker.",
+      "notes": "Toggle Show sticker under Galaxy -> Settings -> ZeroG -> Stratosphere Emblem to hide the sticker while keeping Stratosphere Night colors. Disable to restore defaults. Conflicts with Stratosphere StarBoard because both own theme.json.",
+      "pictures": [
+        "sticker.png"
+      ],
+      "conflicts": [
+        "stratosphere-starboard"
+      ],
+      "files": [
+        {
+          "path": "sticker.png",
+          "size": 112084,
+          "sha256": "856ae3d71c9b3b59b79ef732e4288ae010ded0957f4f24be2f200ffe2a7e63b7"
+        },
+        {
+          "path": "theme.json",
+          "size": 1081,
+          "sha256": "2592bca1a07435d2a9d6169d40be08dc7b7813b5c53be63276111e5e010f4e80"
+        }
+      ]
+    },
+    {
+      "id": "stratosphere-starboard",
+      "name": "Stratosphere StarBoard",
+      "version": "1.0.0",
+      "author": "DuskyProjects",
+      "description": "Stratosphere Night, Storm, and Emerald styles for the onroad screen and Galaxy accent. Mix panels, road, widgets, and Galaxy accent without changing your layout.",
+      "notes": "Open Galaxy -> Settings -> ZeroG -> Stratosphere StarBoard to switch styles or mix panels, road, widgets, and Galaxy accent. Disable to restore default colors. Conflicts with Stratosphere Emblem because both own theme.json.",
+      "conflicts": [
+        "stratosphere-emblem"
+      ],
+      "starboard": {
+        "version": 1,
+        "styles": [
+          {
+            "name": "Stratosphere Night",
+            "palette": {
+              "cardFill": "#0B1426ED",
+              "cardBorder": "#7DD3FCCB",
+              "text": "#F0F9FFFF"
+            },
+            "roadColors": {
+              "large": {
+                "path": "#38BDF8FF",
+                "pathEdge": "#BAE6FDFF",
+                "laneLines": "#E0F2FEFF",
+                "pathMode": "color"
+              },
+              "compact": {
+                "path": "#38BDF8FF",
+                "pathEdge": "#BAE6FDFF",
+                "laneLines": "#E0F2FEFF",
+                "pathMode": "color"
+              }
+            },
+            "widgetColors": {
+              "large": {
+                "weather": {
+                  "cardFill": "#0B1426ED",
+                  "cardBorder": "#7DD3FCCB",
+                  "text": "#F0F9FFFF"
+                },
+                "cruise_limits": {
+                  "cardFill": "#0B1426ED",
+                  "cardBorder": "#7DD3FCCB",
+                  "text": "#F0F9FFFF"
+                },
+                "current_speed": {
+                  "text": "#7DD3FCFF"
+                },
+                "clock": {
+                  "text": "#7DD3FCFF"
+                }
+              },
+              "compact": {
+                "weather": {
+                  "cardFill": "#0B1426ED",
+                  "cardBorder": "#7DD3FCCB",
+                  "text": "#F0F9FFFF"
+                },
+                "max_speed": {
+                  "text": "#7DD3FCFF"
+                },
+                "clock": {
+                  "text": "#7DD3FCFF"
+                }
+              }
+            }
+          },
+          {
+            "name": "Stratosphere Storm",
+            "palette": {
+              "cardFill": "#0E172AED",
+              "cardBorder": "#818CF8CB",
+              "text": "#EEF2FFFF"
+            },
+            "roadColors": {
+              "large": {
+                "path": "#60A5FAFF",
+                "pathEdge": "#C7D2FEFF",
+                "laneLines": "#E0E7FFFF",
+                "pathMode": "color"
+              },
+              "compact": {
+                "path": "#60A5FAFF",
+                "pathEdge": "#C7D2FEFF",
+                "laneLines": "#E0E7FFFF",
+                "pathMode": "color"
+              }
+            },
+            "widgetColors": {
+              "large": {
+                "weather": {
+                  "cardFill": "#0E172AED",
+                  "cardBorder": "#818CF8CB",
+                  "text": "#EEF2FFFF"
+                },
+                "cruise_limits": {
+                  "cardFill": "#0E172AED",
+                  "cardBorder": "#818CF8CB",
+                  "text": "#EEF2FFFF"
+                },
+                "current_speed": {
+                  "text": "#A5B4FCFF"
+                },
+                "clock": {
+                  "text": "#A5B4FCFF"
+                }
+              },
+              "compact": {
+                "weather": {
+                  "cardFill": "#0E172AED",
+                  "cardBorder": "#818CF8CB",
+                  "text": "#EEF2FFFF"
+                },
+                "max_speed": {
+                  "text": "#A5B4FCFF"
+                },
+                "clock": {
+                  "text": "#A5B4FCFF"
+                }
+              }
+            }
+          },
+          {
+            "name": "Stratosphere Emerald",
+            "palette": {
+              "cardFill": "#081C20ED",
+              "cardBorder": "#34D399CB",
+              "text": "#ECFDF5FF"
+            },
+            "roadColors": {
+              "large": {
+                "path": "#10B981FF",
+                "pathEdge": "#A7F3D0FF",
+                "laneLines": "#D1FAE5FF",
+                "pathMode": "color"
+              },
+              "compact": {
+                "path": "#10B981FF",
+                "pathEdge": "#A7F3D0FF",
+                "laneLines": "#D1FAE5FF",
+                "pathMode": "color"
+              }
+            },
+            "widgetColors": {
+              "large": {
+                "weather": {
+                  "cardFill": "#081C20ED",
+                  "cardBorder": "#34D399CB",
+                  "text": "#ECFDF5FF"
+                },
+                "cruise_limits": {
+                  "cardFill": "#081C20ED",
+                  "cardBorder": "#34D399CB",
+                  "text": "#ECFDF5FF"
+                },
+                "current_speed": {
+                  "text": "#6EE7B7FF"
+                },
+                "clock": {
+                  "text": "#6EE7B7FF"
+                }
+              },
+              "compact": {
+                "weather": {
+                  "cardFill": "#081C20ED",
+                  "cardBorder": "#34D399CB",
+                  "text": "#ECFDF5FF"
+                },
+                "max_speed": {
+                  "text": "#6EE7B7FF"
+                },
+                "clock": {
+                  "text": "#6EE7B7FF"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "theme.json",
+          "size": 1081,
+          "sha256": "2592bca1a07435d2a9d6169d40be08dc7b7813b5c53be63276111e5e010f4e80"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "id": "stratosphere-starboard",
+  "name": "Stratosphere StarBoard",
+  "version": "1.0.0",
+  "author": "DuskyProjects",
+  "description": "Stratosphere Night, Storm, and Emerald styles for the onroad screen and Galaxy accent. Mix panels, road, widgets, and Galaxy accent without changing your layout.",
+  "notes": "Open Galaxy -> Settings -> ZeroG -> Stratosphere StarBoard to switch styles or mix panels, road, widgets, and Galaxy accent. Disable to restore default colors. Conflicts with Stratosphere Emblem because both own theme.json.",
+  "conflicts": [
+    "stratosphere-emblem"
+  ],
+  "starboard": {
+    "version": 1,
+    "styles": [
+      {
+        "name": "Stratosphere Night",
+        "palette": {
+          "cardFill": "#0B1426ED",
+          "cardBorder": "#7DD3FCCB",
+          "text": "#F0F9FFFF"
+        },
+        "roadColors": {
+          "large": {
+            "path": "#38BDF8FF",
+            "pathEdge": "#BAE6FDFF",
+            "laneLines": "#E0F2FEFF",
+            "pathMode": "color"
+          },
+          "compact": {
+            "path": "#38BDF8FF",
+            "pathEdge": "#BAE6FDFF",
+            "laneLines": "#E0F2FEFF",
+            "pathMode": "color"
+          }
+        },
+        "widgetColors": {
+          "large": {
+            "weather": {
+              "cardFill": "#0B1426ED",
+              "cardBorder": "#7DD3FCCB",
+              "text": "#F0F9FFFF"
+            },
+            "cruise_limits": {
+              "cardFill": "#0B1426ED",
+              "cardBorder": "#7DD3FCCB",
+              "text": "#F0F9FFFF"
+            },
+            "current_speed": {
+              "text": "#7DD3FCFF"
+            },
+            "clock": {
+              "text": "#7DD3FCFF"
+            }
+          },
+          "compact": {
+            "weather": {
+              "cardFill": "#0B1426ED",
+              "cardBorder": "#7DD3FCCB",
+              "text": "#F0F9FFFF"
+            },
+            "max_speed": {
+              "text": "#7DD3FCFF"
+            },
+            "clock": {
+              "text": "#7DD3FCFF"
+            }
+          }
+        }
+      },
+      {
+        "name": "Stratosphere Storm",
+        "palette": {
+          "cardFill": "#0E172AED",
+          "cardBorder": "#818CF8CB",
+          "text": "#EEF2FFFF"
+        },
+        "roadColors": {
+          "large": {
+            "path": "#60A5FAFF",
+            "pathEdge": "#C7D2FEFF",
+            "laneLines": "#E0E7FFFF",
+            "pathMode": "color"
+          },
+          "compact": {
+            "path": "#60A5FAFF",
+            "pathEdge": "#C7D2FEFF",
+            "laneLines": "#E0E7FFFF",
+            "pathMode": "color"
+          }
+        },
+        "widgetColors": {
+          "large": {
+            "weather": {
+              "cardFill": "#0E172AED",
+              "cardBorder": "#818CF8CB",
+              "text": "#EEF2FFFF"
+            },
+            "cruise_limits": {
+              "cardFill": "#0E172AED",
+              "cardBorder": "#818CF8CB",
+              "text": "#EEF2FFFF"
+            },
+            "current_speed": {
+              "text": "#A5B4FCFF"
+            },
+            "clock": {
+              "text": "#A5B4FCFF"
+            }
+          },
+          "compact": {
+            "weather": {
+              "cardFill": "#0E172AED",
+              "cardBorder": "#818CF8CB",
+              "text": "#EEF2FFFF"
+            },
+            "max_speed": {
+              "text": "#A5B4FCFF"
+            },
+            "clock": {
+              "text": "#A5B4FCFF"
+            }
+          }
+        }
+      },
+      {
+        "name": "Stratosphere Emerald",
+        "palette": {
+          "cardFill": "#081C20ED",
+          "cardBorder": "#34D399CB",
+          "text": "#ECFDF5FF"
+        },
+        "roadColors": {
+          "large": {
+            "path": "#10B981FF",
+            "pathEdge": "#A7F3D0FF",
+            "laneLines": "#D1FAE5FF",
+            "pathMode": "color"
+          },
+          "compact": {
+            "path": "#10B981FF",
+            "pathEdge": "#A7F3D0FF",
+            "laneLines": "#D1FAE5FF",
+            "pathMode": "color"
+          }
+        },
+        "widgetColors": {
+          "large": {
+            "weather": {
+              "cardFill": "#081C20ED",
+              "cardBorder": "#34D399CB",
+              "text": "#ECFDF5FF"
+            },
+            "cruise_limits": {
+              "cardFill": "#081C20ED",
+              "cardBorder": "#34D399CB",
+              "text": "#ECFDF5FF"
+            },
+            "current_speed": {
+              "text": "#6EE7B7FF"
+            },
+            "clock": {
+              "text": "#6EE7B7FF"
+            }
+          },
+          "compact": {
+            "weather": {
+              "cardFill": "#081C20ED",
+              "cardBorder": "#34D399CB",
+              "text": "#ECFDF5FF"
+            },
+            "max_speed": {
+              "text": "#6EE7B7FF"
+            },
+            "clock": {
+              "text": "#6EE7B7FF"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

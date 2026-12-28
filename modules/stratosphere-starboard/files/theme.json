@@ -1,0 +1,54 @@
+{
+  "palette": {
+    "cardBorder": "#7DD3FCCB",
+    "cardFill": "#0B1426ED",
+    "text": "#F0F9FFFF"
+  },
+  "roadColors": {
+    "compact": {
+      "laneLines": "#E0F2FEFF",
+      "path": "#38BDF8FF",
+      "pathEdge": "#BAE6FDFF",
+      "pathMode": "color"
+    },
+    "large": {
+      "laneLines": "#E0F2FEFF",
+      "path": "#38BDF8FF",
+      "pathEdge": "#BAE6FDFF",
+      "pathMode": "color"
+    }
+  },
+  "widgetColors": {
+    "compact": {
+      "clock": {
+        "text": "#7DD3FCFF"
+      },
+      "max_speed": {
+        "text": "#7DD3FCFF"
+      },
+      "weather": {
+        "cardBorder": "#7DD3FCCB",
+        "cardFill": "#0B1426ED",
+        "text": "#F0F9FFFF"
+      }
+    },
+    "large": {
+      "clock": {
+        "text": "#7DD3FCFF"
+      },
+      "cruise_limits": {
+        "cardBorder": "#7DD3FCCB",
+        "cardFill": "#0B1426ED",
+        "text": "#F0F9FFFF"
+      },
+      "current_speed": {
+        "text": "#7DD3FCFF"
+      },
+      "weather": {
+        "cardBorder": "#7DD3FCCB",
+        "cardFill": "#0B1426ED",
+        "text": "#F0F9FFFF"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "stratosphere-emblem",
+  "name": "Stratosphere Emblem",
+  "version": "1.0.0",
+  "author": "DuskyProjects",
+  "description": "Stratosphere Night onroad colors paired with the AviatorPilot winged-comma emblem sticker.",
+  "notes": "Toggle Show sticker under Galaxy -> Settings -> ZeroG -> Stratosphere Emblem to hide the sticker while keeping Stratosphere Night colors. Disable to restore defaults. Conflicts with Stratosphere StarBoard because both own theme.json.",
+  "pictures": [
+    "sticker.png"
+  ],
+  "conflicts": [
+    "stratosphere-starboard"
+  ]
+}
