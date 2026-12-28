@@ -1,5 +1,5 @@
 {
-  "format": 4,
+  "format": 5,
   "name": "AviatorPilot ZeroG",
   "modules": [
     {
@@ -447,6 +447,619 @@
           "path": "theme.json",
           "size": 1081,
           "sha256": "2592bca1a07435d2a9d6169d40be08dc7b7813b5c53be63276111e5e010f4e80"
+        }
+      ]
+    },
+    {
+      "id": "stratosphere-system",
+      "name": "Stratosphere Complete System",
+      "version": "1.0.0",
+      "author": "DuskyProjects",
+      "description": "Complete Stratosphere experience on StarPilot testing: full C4 Umbra Home, C3X Nightfall, 41 re-paletted Umbra skin PNGs, winged-comma emblem, and Stratosphere onroad chrome bundled with the standalone Stratosphere Ford and Lincoln controller (lat + long + native 100 Hz CD6 Panda safety + signed AGNOS Panda firmware receipts).",
+      "notes": "Experimental StarPilot ZeroG System package (catalog format 5). Bundles the full Stratosphere C4 Umbra and C3X Nightfall UI (including offroad Home, logo, and all 41 skins) together with everything in stratosphere-ford. Preserves stock BluePilot and StarPilot controllers unchanged and adds Stratosphere as an opt-in 4th choice under Galaxy -> Ford Controller. Requires at least 6 GB free on /data to build. To revert, switch Ford Controller back to StarPilot or BluePilot and Vehicle Settings back to Auto, disable or uninstall this module while parked, and restart.",
+      "experimental": true,
+      "base": "596d6afe3602d9d6dab906cf001eef15244ffa58",
+      "requires": {
+        "opendbc_repo/opendbc/car/ford/aol.py": "f92d3f522160ac8ef01b38c867709a004302710f",
+        "opendbc_repo/opendbc/car/ford/carcontroller.py": "8e9cd9ed7523b3d05f93e977e9fa19f23aa785c3",
+        "opendbc_repo/opendbc/car/ford/carstate.py": "296b8752aef0ff72b02a0a9394607fd40e070a47",
+        "opendbc_repo/opendbc/car/ford/discovery.py": "f86fe467f16a7fe8a5486b50f37901253f47c15c",
+        "opendbc_repo/opendbc/car/ford/fingerprints.py": "3acfe68bdf88248952df46990d07f784dcdd0ec2",
+        "opendbc_repo/opendbc/car/ford/fordcan.py": "89123443810f55d644d6d06b90cb7ac0fcab4293",
+        "opendbc_repo/opendbc/car/ford/interface.py": "05ade4e48bf8861666cc8f7ac3a75ffe44cde3be",
+        "opendbc_repo/opendbc/car/ford/radar_interface.py": "80c9319ce88073072c8f05a6f901ec786165eefb",
+        "opendbc_repo/opendbc/car/ford/values.py": "6645862aee1e88bebb581f82ec614917fa81a266",
+        "opendbc_repo/opendbc/car/torque_data/override.toml": "d13e7ff7269841055192c500422670332540e4f7",
+        "opendbc_repo/opendbc/dbc/ford_lincoln_base_pt.dbc": "56c174be142d33d98fedd2df3113e6ad42da273f",
+        "opendbc_repo/opendbc/safety/modes/ford.h": "7e4ae0fb8cb7fe01222d6806079451a6e3f1b3be",
+        "opendbc_repo/opendbc/safety/modes/ford_param.h": "b82e02f2904857e606177caffb0236bce448a8cc",
+        "openpilot/selfdrive/car/card.py": "5728d9257706b90ff12e09fda1946f6a1b63b8a8",
+        "openpilot/selfdrive/controls/lib/longcontrol.py": "e17e92cc6dbceacf2ca24c750830ab2c16b3768c",
+        "openpilot/selfdrive/controls/lib/longitudinal_planner.py": "082a747923986b228c4b449919d862801ac39ebb",
+        "openpilot/starpilot/car/ford/bluepilot.py": "b65060dc2df5695bb503f9a91dc7d11eb0125534",
+        "openpilot/starpilot/car/ford/controller_selection.py": "1520983a552121b3f56b149c1fffd576cfb9a630",
+        "openpilot/starpilot/ui/home_stats.py": "408079ced29cecc60151980ca8a1056aae5142eb",
+        "openpilot/starpilot/ui/nightfall.py": "c9cdfc7718793a091b2106853bb4279ef500ec68",
+        "openpilot/starpilot/ui/onroad_corner.py": "aa1ed684eb727418781a9c13e1cd1224bf8550d2",
+        "openpilot/starpilot/ui/onroad_favorites.py": "d407616db7b38594aa19ae3d281340ebb2e35260",
+        "openpilot/starpilot/ui/onroad_jetlink.py": "0319116e5fc1f33b703f63c971098a66aa0e2c44",
+        "openpilot/starpilot/ui/onroad_map.py": "507ce2de470c14da52a83f830a15764fed6c5650",
+        "openpilot/starpilot/ui/onroad_navigation.py": "728be7460d12ec4c4ee60d84f23dcf26bbe4bb7c",
+        "openpilot/starpilot/ui/onroad_navigation_favorites.py": "00ddc4feac4d82f50999b1e535b4402b0315aac5",
+        "openpilot/starpilot/ui/onroad_now_playing.py": "681c46edabcd9dbd9ef19c59241a90af62d91e11",
+        "openpilot/starpilot/ui/onroad_signal.py": "41c5ce34c883638444bc779c419c13f894ff326a",
+        "openpilot/starpilot/ui/onroad_weather.py": "657bbb6d8fed10ce728c3724198901775fba5d50",
+        "openpilot/starpilot/ui/settings.py": "af51abb571a618cbe041344a50b162fb25e1618d",
+        "openpilot/starpilot/ui/settings_geometry.py": "836019954aaf26732adeea1c3d5b0c50c926242f",
+        "openpilot/starpilot/ui/umbra/menu_theme.py": "8fb2d77de0cd6a402008ccbe6d08a6427e63df29",
+        "openpilot/starpilot/ui/umbra/menu_update.py": "78b878197cf104104d5c1deda0f359e9f260dd0d",
+        "openpilot/starpilot/ui/umbra/model_family.py": "457de6aa4beef8b3108311d0af775cd257df5d4d",
+        "openpilot/starpilot/ui/umbra/skins/cyan-132x72.png": "f11bc0c10ce422da9eab7ebcbaa45287b5a98c0b",
+        "openpilot/starpilot/ui/umbra/skins/cyan-193x102.png": "c96bcd5498dce3b5d8b60873c922c139c71d0ce0",
+        "openpilot/starpilot/ui/umbra/skins/cyan-202x215.png": "8b2044c934ffd787aedbe077c6578186051dadf2",
+        "openpilot/starpilot/ui/umbra/skins/cyan-254x102.png": "c164d2851b6ac0933bec907c6ed333882913ae65",
+        "openpilot/starpilot/ui/umbra/skins/cyan-255x115.png": "de45d74f4581bfdeca0f6e1fdfcba9d7bf0adb41",
+        "openpilot/starpilot/ui/umbra/skins/cyan-255x79.png": "600b867aed11ef31c85fb4d051d866566d465c1c",
+        "openpilot/starpilot/ui/umbra/skins/cyan-256x216.png": "09f7b9c66e35bf66d7ea8b0ade909eef10713ed7",
+        "openpilot/starpilot/ui/umbra/skins/cyan-319x211.png": "60b9edad5360dacb7130139b93de3bd9252eaaeb",
+        "openpilot/starpilot/ui/umbra/skins/cyan-343x65.png": "ed3299bd4d6380d36911195f7cf6148c46fe50e8",
+        "openpilot/starpilot/ui/umbra/skins/cyan-516x100.png": "1792150daecfbb27541a5a09f1b120a3414c3aa3",
+        "openpilot/starpilot/ui/umbra/skins/cyan.png": "4db4fc463615ad9a2fe7761f118f4800e6ab8fe4",
+        "openpilot/starpilot/ui/umbra/skins/flash-eclipse.png": "f48f749d338e7fb6ec1f739d65352fb5d6af0949",
+        "openpilot/starpilot/ui/umbra/skins/keyboard.png": "0a239153ba0eeb6fb97817cb1916b82c1a139982",
+        "openpilot/starpilot/ui/umbra/skins/polaris.png": "f7531c6fafb0556848cb8b9cf64576b4fdde0876",
+        "openpilot/starpilot/ui/umbra/skins/pressed.png": "cea5cd21758000b357eb4ce47a4c2daf1905bfe6",
+        "openpilot/starpilot/ui/umbra/skins/slide.png": "28f9e3f4b0d2abd11ac7874e69ce4e9fc60a1ce4",
+        "openpilot/starpilot/ui/umbra/skins/thumb-pressed.png": "dbc6fbf1527c0e5ad9e7528f4128b3b161406b84",
+        "openpilot/starpilot/ui/umbra/skins/thumb.png": "3d46a0db4c7bbdcdbc3ecefd9a27743a11f1b317",
+        "openpilot/starpilot/ui/umbra/skins/umbra-rest.png": "a8537e24365bee18ec8dcb7a35513e3daac289aa",
+        "openpilot/starpilot/ui/umbra/skins/umbra-surface.png": "735924785c54c21c292541fea119d3b57aa11c86",
+        "openpilot/starpilot/ui/umbra/skins/violet-132x72.png": "d7997a3b66f3aad0ae08c7eea46a1d1902b2864e",
+        "openpilot/starpilot/ui/umbra/skins/violet-160x216.png": "476fd2d6b2261abd23383dad176d6afc0dd15613",
+        "openpilot/starpilot/ui/umbra/skins/violet-161x215.png": "47533a195b4c6af022bb44e7ad5e492db1597309",
+        "openpilot/starpilot/ui/umbra/skins/violet-177x222.png": "989fe9eba989a15fd06c96718aa907aa49b840e7",
+        "openpilot/starpilot/ui/umbra/skins/violet-193x102.png": "985ba8a99c029c7782e02eb6e5b07ae21956cca0",
+        "openpilot/starpilot/ui/umbra/skins/violet-254x102.png": "3338abe984789aeb40f6a470beb2f20cf00c20d2",
+        "openpilot/starpilot/ui/umbra/skins/violet-255x115.png": "9597a7039aba691c9b895a3dd81092b8e61dc304",
+        "openpilot/starpilot/ui/umbra/skins/violet-255x128.png": "ae6c34d143359f6a36a27f07fa610c47b6a80195",
+        "openpilot/starpilot/ui/umbra/skins/violet-255x179.png": "8351aac707679069a749662e3b08e8bbd20752f5",
+        "openpilot/starpilot/ui/umbra/skins/violet-256x216.png": "e28e594037dd3f9a97c60ab90a1a3164a71a49ad",
+        "openpilot/starpilot/ui/umbra/skins/violet-310x215.png": "e233eca2b0d495e0c8e06566f38e9cdce0128656",
+        "openpilot/starpilot/ui/umbra/skins/violet-360x103.png": "dd15b40e3b2b4d550240353f59932857db6dfa77",
+        "openpilot/starpilot/ui/umbra/skins/violet-360x104.png": "494ad187759ced4954a129d00cd7965774fc3227",
+        "openpilot/starpilot/ui/umbra/skins/violet-360x122.png": "d6cd76f1399ebe305e9801fc912df625bc17ee28",
+        "openpilot/starpilot/ui/umbra/skins/violet-360x128.png": "80dd9b324b5f1a0adf7ad169933784882b9aa06f",
+        "openpilot/starpilot/ui/umbra/skins/violet-360x84.png": "23880bb8868fc81121966b6ed7572b033e2f9f3f",
+        "openpilot/starpilot/ui/umbra/skins/violet-360x92.png": "53f5d0da11581bb10bca3b07679beb70a84b68e2",
+        "openpilot/starpilot/ui/umbra/skins/violet-360x97.png": "acaaf545b081439339272449d530e2c3e0360964",
+        "openpilot/starpilot/ui/umbra/skins/violet-360x98.png": "0f5e1e30cba6156697eb741a8b169eb1ff4c9464",
+        "openpilot/starpilot/ui/umbra/skins/violet-516x100.png": "341392f21041b85efe96d63fee8ab9675c82037c",
+        "openpilot/starpilot/ui/umbra/skins/violet.png": "e8a280530c1cb8dce00268a2143b40f423524d5f",
+        "openpilot/starpilot/ui/umbra/umbra_controls.py": "4af999309d12f78b0f587f0eac8ada2da6027e7b",
+        "openpilot/starpilot/ui/umbra/umbra_deep_settings.py": "2a4fe94b31954e131148e2f45b35d5f150307584",
+        "openpilot/starpilot/ui/umbra/umbra_dialogs.py": "95a8b6d6ff53bbff144d07a52467eceec479d660",
+        "openpilot/starpilot/ui/umbra/umbra_home.py": "d781459ef4d63e8ee94c65f2790c89ae9e7b66d1",
+        "openpilot/starpilot/ui/umbra/umbra_vehicle_tools.py": "f9e4ed828d9a7c03b917cf5c67ac3cb8f7ccc4f7",
+        "openpilot/starpilot/ui/umbra/umbra_wifi.py": "eb477aff8f3e3df43890f9480fb44ba43bac44ea"
+      },
+      "port": {
+        "platforms": [
+          "LINCOLN_AVIATOR_MK2",
+          "LINCOLN_NAVIGATOR_MK4",
+          "FORD_EXPLORER_MK6",
+          "FORD_MUSTANG_MACH_E_MK1",
+          "FORD_F_150_LIGHTNING_MK1",
+          "FORD_F_150_MK14",
+          "FORD_EXPEDITION_MK4",
+          "FORD_RANGER_MK2",
+          "FORD_ESCAPE_MK4_5",
+          "FORD_ESCAPE_MK4",
+          "FORD_BRONCO_SPORT_MK1",
+          "FORD_MAVERICK_MK1",
+          "FORD_FOCUS_MK4",
+          "FORD_EDGE_MK2",
+          "FORD_MONDEO_MK5"
+        ],
+        "dashcam": false,
+        "system": true,
+        "firmware": {
+          "panda": "e9627a596ed511a87fc32e600fbae90039353a914b533b901a8114c9a233f45f",
+          "panda_h7": "508a1f6ebd0f2f5c25a70059982a8464bea0facae0ac80e398d3b85853276bc1",
+          "panda_paired": "8cf0a15d8469835b1db39e3787c07825096cba462a6aaa71fefc0a0c8cffd807"
+        }
+      },
+      "settings": [
+        {
+          "id": "cd6_100hz",
+          "type": "toggle",
+          "label": "CD6 100 Hz steering (Aviator / Explorer)",
+          "default": true,
+          "description": "Use native 100 Hz CD6 Panda safety and step-edge rounding on Lincoln Aviator MK2 and Ford Explorer MK6 when Stratosphere is selected (applies at next startup)."
+        },
+        {
+          "id": "ice_non_wot_envelope",
+          "type": "toggle",
+          "label": "Ford ICE non-WOT shift envelope",
+          "default": true,
+          "description": "Keep 10R60 and 10R80 gas transmissions inside a natural non-WOT acceleration curve when Stratosphere is selected."
+        },
+        {
+          "id": "ev_regen_first",
+          "type": "toggle",
+          "label": "Ford EV regen-first braking",
+          "default": true,
+          "description": "Use the full stock-safe motor regen band before asserting friction brakes on Mach-E and F-150 Lightning when Stratosphere is selected."
+        },
+        {
+          "id": "manual_turn_coast",
+          "type": "toggle",
+          "label": "Zero-brake manual turn coast",
+          "default": true,
+          "description": "Release throttle to neutral coast and yield EPS smoothly during sharp manual turns when Stratosphere is selected."
+        },
+        {
+          "id": "aviator_autotune",
+          "type": "toggle",
+          "label": "Bounded steering AutoTune",
+          "default": true,
+          "description": "Allow online FOPDT steering AutoTune within conservative platform bounds when Stratosphere and StarPilot learning are active."
+        },
+        {
+          "id": "steering_feel_pct",
+          "type": "slider",
+          "label": "Steering gain trim (%)",
+          "min": 88,
+          "max": 112,
+          "step": 1,
+          "default": 100,
+          "description": "Fine-tune Stratosphere steering lookahead gain from 88% to 112%."
+        }
+      ],
+      "files": [
+        {
+          "path": "opendbc_repo/opendbc/car/ford/aol.py",
+          "size": 3455,
+          "sha256": "3a9c783c228d4ee264e561d05df70ce3966c89fd11dfc1ff5c4428111a8a0d16"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/carcontroller.py",
+          "size": 33630,
+          "sha256": "b731acf84e6c1e5337fe17ff7aed5725f2a0a2ec757efe2937fdb77d016ff02f"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/carstate.py",
+          "size": 18915,
+          "sha256": "e7cf767213003a2b6cfb0bab4fa844ccdaff76925d8646553677ccbfab640dfb"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/discovery.py",
+          "size": 5939,
+          "sha256": "c9b210e575cf5815cd71edd600efbb87420f549b42e4308db2b7ebaf458f23ec"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/fingerprints.py",
+          "size": 16365,
+          "sha256": "6ccf354ac874195e8e0af48c752a5d666c9c78f9cf22445b619d504e40114b7a"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/fordcan.py",
+          "size": 15664,
+          "sha256": "ce73e990f3a53b26f4dd6fa02e83cf012a35766a96f1687b05ad45664327c541"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/interface.py",
+          "size": 5738,
+          "sha256": "68b5fb8328165ef2d2fda0c2ac866f1e004f1214a30699be752f399a1fc497e2"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/radar_interface.py",
+          "size": 22941,
+          "sha256": "f765e2aed339cf5c183e62465fb102fcced6bc0b29b82aa39fcc30f18cf43ecf"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/stratosphere_lateral.py",
+          "size": 13974,
+          "sha256": "cb06544aea9e2f42cf036d60cbbb711d53c8c178a7394036a9e26bd227ae9009"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/stratosphere_long.py",
+          "size": 13145,
+          "sha256": "560a6479aa15a3b15cb519ce2983def1ded900227b979b4d240906d125a19d09"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/ford/values.py",
+          "size": 16854,
+          "sha256": "f68ec804de38063db09b6423e5507a55b1a7e7d82c895904e4cf260390dfe31c"
+        },
+        {
+          "path": "opendbc_repo/opendbc/car/torque_data/override.toml",
+          "size": 6770,
+          "sha256": "5ccb6ec925cc016ddd82305f6ce08b5c3f9e562eac460069414c359dd1b8c09a"
+        },
+        {
+          "path": "opendbc_repo/opendbc/dbc/ford_lincoln_base_pt.dbc",
+          "size": 807649,
+          "sha256": "7dab360a77b1379ada3dd4606d00898a792be9409f3a19d3fbae154ed88c212f"
+        },
+        {
+          "path": "opendbc_repo/opendbc/safety/modes/ford.h",
+          "size": 29918,
+          "sha256": "721330e9b371879501a7bf806496f5379bd7b0e7fce472fb6e35a50ad188133c"
+        },
+        {
+          "path": "opendbc_repo/opendbc/safety/modes/ford_param.h",
+          "size": 464,
+          "sha256": "74c22d20630a56c57bc4d6830d07cf5753fb518c3d5156b85a71e5b5309b44c4"
+        },
+        {
+          "path": "opendbc_repo/opendbc/safety/modes/ford_stratosphere.h",
+          "size": 9041,
+          "sha256": "a1f9ace7edf06f5692811d1e30fc3edec84059342e344f541d15b248fb3cae1d"
+        },
+        {
+          "path": "openpilot/selfdrive/car/card.py",
+          "size": 125166,
+          "sha256": "3e6a4fbf7237923a38f779f56f1996dc677fc1ef56a122e7dbf4617eace945f7"
+        },
+        {
+          "path": "openpilot/selfdrive/controls/lib/longcontrol.py",
+          "size": 9552,
+          "sha256": "e9f5335f398d42cd32745e1d060f64213a88c4f0cbd799c8ebfe32090224431a"
+        },
+        {
+          "path": "openpilot/selfdrive/controls/lib/longitudinal_planner.py",
+          "size": 57203,
+          "sha256": "ae009dd48beaf1de272c2bfe31f374d0b4bf98497a7015ce288fcc9a6e079b15"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/aviator_autotune.py",
+          "size": 44225,
+          "sha256": "433df1a2d95ac15bd02a0722ffcd394a854b03c4b7a5598c949a157c9d57972d"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/aviator_nextgen_control.py",
+          "size": 43181,
+          "sha256": "9f30fa1168fc7b341c03a5d3e751cb0791844a5daff275967c4052243d960c6f"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/bluepilot.py",
+          "size": 27211,
+          "sha256": "96979ef7ddbe9b73bf4295f39e30e66155adb127f4f9cc24460a7e586717e8a4"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/controller_selection.py",
+          "size": 3015,
+          "sha256": "5202e172ab6116414b9ecbe08fee6c70341b598ae6b26c6774049231ee7f40d7"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/stratosphere_controller.py",
+          "size": 76501,
+          "sha256": "2e1fb71fe22aec5bf383c8b1e4993ee58d2f7492e31d36878a875a09f4d5a4d0"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/stratosphere_startup.py",
+          "size": 2037,
+          "sha256": "55b5ded4990e40dfef7d9a0453336dc257d99e7b37e6cf0d63976509a512a6c6"
+        },
+        {
+          "path": "openpilot/starpilot/car/ford/zerog_prefs.py",
+          "size": 1707,
+          "sha256": "39178b7febac5ec5205f873b666280c9359d722bb47ddfe8742d9a11c12bec10"
+        },
+        {
+          "path": "openpilot/starpilot/ui/home_stats.py",
+          "size": 12660,
+          "sha256": "46e75ae903511071b0f2638b233c3bf05b009c8fae27e59846976f93e9c175af"
+        },
+        {
+          "path": "openpilot/starpilot/ui/nightfall.py",
+          "size": 9142,
+          "sha256": "4b65e3ac3f05f5c0cd48bf8dcd7f6d50a4245c327709463d8101b916a10a4cd3"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_corner.py",
+          "size": 6083,
+          "sha256": "cc6d27dd79156ae0be485d9139e79af609ba41c6755eff119822fb35150636f1"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_favorites.py",
+          "size": 23512,
+          "sha256": "91209dbad493f68e930af73d56ac5ef0fb3086b3a56b8db80ecc430bfe94dcaf"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_jetlink.py",
+          "size": 9399,
+          "sha256": "4d13ce45692b05bd2de96cd92435ea82f8e73d9c9772402d310a063dbc7175a8"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_map.py",
+          "size": 66096,
+          "sha256": "c86879b6e19d92fc8fa5cade8d803cee528af795d1eef61a907df3cf080bf533"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_navigation.py",
+          "size": 28198,
+          "sha256": "d1b27e5b057dbe7905e8df78da7cc4001c1cfc45de334e9302533436006996c2"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_navigation_favorites.py",
+          "size": 5901,
+          "sha256": "263b346254ad999eec538dc880fc6bd9aee7665d469eb1ceb17b1ea2390f54df"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_now_playing.py",
+          "size": 25472,
+          "sha256": "ef6ad6dc43ea611de8e8614046fceb53342e78b04f4c933a869296eb606babf9"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_signal.py",
+          "size": 11875,
+          "sha256": "ab12495d1b6c2b8bb50cb3e9c460a4afad4ce09a1b2221b46a43fa918f44f330"
+        },
+        {
+          "path": "openpilot/starpilot/ui/onroad_weather.py",
+          "size": 3693,
+          "sha256": "8d1d7c57379b38a2c8e1dfa454b82bc69e8ad592340c73e1410336ef4611090e"
+        },
+        {
+          "path": "openpilot/starpilot/ui/settings.py",
+          "size": 7642,
+          "sha256": "5ce46a8e78227573eed9f4df3d2c7579e02bcc432bdc4221e3a5abea8bebc0e8"
+        },
+        {
+          "path": "openpilot/starpilot/ui/settings_geometry.py",
+          "size": 11097,
+          "sha256": "6a72177fb3a7a6c2572f545143898f56ea32a6d3210d24282e3d4c1ccbc29566"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/menu_theme.py",
+          "size": 4726,
+          "sha256": "a1aa61f4b393d0682aa9d6151cb8d23c351c669318c7110444632119b5eb7dc3"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/menu_update.py",
+          "size": 8622,
+          "sha256": "801e94165913dfa2e7883ff1385ebe62f0a8d73a5394da08510b70b487ffac85"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/model_family.py",
+          "size": 3814,
+          "sha256": "a76f21fa60d6d26f624bca9289657a076294570fcca728fce9d24f9646997e40"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-132x72.png",
+          "size": 1338,
+          "sha256": "321d11911a23b3699b123fcd561aab3368f2dca87722f7e31bd253d2b741dc5b"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-193x102.png",
+          "size": 1840,
+          "sha256": "50d0e79d9cb85529bf9b279d52de8d9171ec886a584397ad97c9baeceaa9ba94"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-202x215.png",
+          "size": 3167,
+          "sha256": "2bffade19379bfabdd8493d7b1b383d7ccc921f1707056e3ef9ce7460cd4b8aa"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-254x102.png",
+          "size": 2154,
+          "sha256": "f8269e0433d79888935e39b7837d07d0c177c1c13c97982c355a16c9b7691238"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-255x115.png",
+          "size": 2374,
+          "sha256": "34f41a6b990c3a122e35c3545f2e8b10c53b37079f3cf64eaeb9806743bf4b26"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-255x79.png",
+          "size": 1627,
+          "sha256": "893cbc5c1e3503c78e10b6b94ff92f5fb2203ea7550fe27d093c019132d72295"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-256x216.png",
+          "size": 3650,
+          "sha256": "62e53411a21dd7a6dd79f948a943d1beb9ec63ad0ece82a869baa682226ffa94"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-319x211.png",
+          "size": 4092,
+          "sha256": "0ceee0ec9e0c7de007aa7074349c63c41ca7ba936179106f385ee3785f82d62f"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-343x65.png",
+          "size": 1789,
+          "sha256": "15467966d4b091355a720b162529d24b2a0b238d5605a326c95f4cd511608682"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan-516x100.png",
+          "size": 3142,
+          "sha256": "7365f7c51e7c2789b80ecef6fbd65429e387b452dd61fedc53d2de5d50666b70"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/cyan.png",
+          "size": 8846,
+          "sha256": "2e1fc6c3879028615bc9035c3faf2370ee0ef579f77b7e1e7e92639d76671842"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/flash-eclipse.png",
+          "size": 263536,
+          "sha256": "44f15c47239a2b1558b2049cc8292735a1e8d362816cd4880fcb4de1436600e8"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/keyboard.png",
+          "size": 2330,
+          "sha256": "da460b82989cc61e2e34947c7a7bbd454d637a32b6bc4b5982c615d31819d95c"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/polaris.png",
+          "size": 2599,
+          "sha256": "f98f56c92a8be450db09eb232c9160391b415db7026b7b5cb0175b897d14a2ff"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/pressed.png",
+          "size": 9458,
+          "sha256": "563be66900dfd7ac6bcafeb8392dc6b8c4aa9175bd5b5318d153dcb62a73b940"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/slide.png",
+          "size": 3455,
+          "sha256": "a770e96c024f748393afd103497d97fc7852d14d2f0e702548cbb2e03419fe7a"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/thumb-pressed.png",
+          "size": 9840,
+          "sha256": "17fcd92cafbd5b838b756452c740f8052131df893ca5f0c076b0445a0027bf63"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/thumb.png",
+          "size": 9486,
+          "sha256": "4279c5f5ac6fae78abe8e6fce090724115838f67831f1ce49ddd532878a68883"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/umbra-rest.png",
+          "size": 11633,
+          "sha256": "b788dbe676216f4a7884c93025327ddfb98f4ea3feb9e722ae654db5e48b29d8"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/umbra-surface.png",
+          "size": 6232,
+          "sha256": "88875533baf70b51cfb4355c04351334a8a817eceefe19683d104b7aa2c32d9c"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-132x72.png",
+          "size": 1520,
+          "sha256": "9ae5dbf6ba30e07232b8551ce28c36d6b34d1dc65dd089ed7f386f06fb2a9135"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-160x216.png",
+          "size": 3237,
+          "sha256": "24e787280e5aa185dd7878c45b6e93cc7c028b260285c0ca87606345dbe35754"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-161x215.png",
+          "size": 3068,
+          "sha256": "5e7a24c351f8fe46210c487b44b6d46b5e2d994ab48ae4f09f4cdbdda5518325"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-177x222.png",
+          "size": 3154,
+          "sha256": "b125436d6f5793ed9305b4659734bdd9369e979d8de138d091f890153216b52e"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-193x102.png",
+          "size": 2084,
+          "sha256": "949acf35285e72f55493e55f4c041d8c3db366953be2ec665d195d455fb629c9"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-254x102.png",
+          "size": 2273,
+          "sha256": "9034f6b335f8e06113a592941ac5524e04dc223a6d25e5db247e62cfe97d4ede"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-255x115.png",
+          "size": 2575,
+          "sha256": "f341856613f017f72d7199fc33487999009f40035cf548634928e98e6ed55f21"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-255x128.png",
+          "size": 2718,
+          "sha256": "d443de723a8b51153b3cf0905b432d376b088b12944cc8bc09931949a8fc4468"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-255x179.png",
+          "size": 3287,
+          "sha256": "f754aa67ecff9a02469b5b5961797b74254c7835ddf9f1cef88526ea589822a2"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-256x216.png",
+          "size": 3795,
+          "sha256": "0d7eeddbf98332e851d507f60b174029a43d998b5e3e878c74417f72659baaf4"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-310x215.png",
+          "size": 4340,
+          "sha256": "f1bbf72f2064427b2a42e9204d289f13aac6f18ebc623ba39aaeec8b6e1929dc"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-360x103.png",
+          "size": 2858,
+          "sha256": "a64059f763b8defd60e62720cf315aa70c8caa69b018579cb521811e178241f1"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-360x104.png",
+          "size": 2840,
+          "sha256": "0a18dcf887fe16defbddf0c0de53116d744781c2a3f286ffffb6c641f7c74323"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-360x122.png",
+          "size": 3219,
+          "sha256": "efd3d38c6cfe261b382a630a48d9e3752c291f4f915f616be105c9225fce48a9"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-360x128.png",
+          "size": 3311,
+          "sha256": "26547e3cd3931da70ce69b8a06961233fc580a3d42fb2ec2b73a2284953dd1ab"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-360x84.png",
+          "size": 2537,
+          "sha256": "e6c30ea88351466c2aa25d21e545d2851326b7237037039328b6b5fcfd58bfdd"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-360x92.png",
+          "size": 2678,
+          "sha256": "5fb7de332832b9a534b4778e146f32f86e2114c83530b3cb0f977cd471a9c22d"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-360x97.png",
+          "size": 2792,
+          "sha256": "9607e2486b834cb171de5a8e9dd99bf5d49996ef1b97f95d38e7a2999645a07d"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-360x98.png",
+          "size": 2770,
+          "sha256": "53430b6651c1a91362bd5f1ee503b7fadb4262ed67fe72901e030b91e32c7add"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet-516x100.png",
+          "size": 3304,
+          "sha256": "45178581c6b4ebe5f0de58c1e9d2d9c13fa425e20e17327ab57f8a3a08455e09"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/skins/violet.png",
+          "size": 8655,
+          "sha256": "f9a55f4f0e69e4f508f36a0f03d11b06371686e9f5635b79361cb542643d2cd6"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/umbra_controls.py",
+          "size": 7562,
+          "sha256": "e35753c51f6fd28e6fa079f10134bd92d8c1adcbe2613e62b802b495df325e25"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/umbra_deep_settings.py",
+          "size": 8909,
+          "sha256": "20218b235a56849b929717e4b6c64f3077a463d334f30e5661135b095d517564"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/umbra_dialogs.py",
+          "size": 8617,
+          "sha256": "14d0e47e5df5ff9a0bb396ba570abfd8e93a7de06bf22300d52a169855537f25"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/umbra_home.py",
+          "size": 5159,
+          "sha256": "47e2e9ef0246199eda544c8dd4fc4966927666f87762407e921ced255222b980"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/umbra_vehicle_tools.py",
+          "size": 11802,
+          "sha256": "8e4d70027ecf39f19e0106c1d2834e9962d676c92e91e5fd8e2cf7b78e5c735f"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/umbra_wifi.py",
+          "size": 12003,
+          "sha256": "0f4bc395682089d8a7df6939d0f2df13bb06db8cd519d6031829c079e716c443"
         }
       ]
     }
