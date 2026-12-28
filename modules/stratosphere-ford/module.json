@@ -6,7 +6,7 @@
   "description": "Standalone Stratosphere lateral and longitudinal controller for Ford and Lincoln with native 100 Hz CD6 Panda safety, Lincoln Aviator MK2 and Navigator MK4 support, natural 10-speed ICE shifting, set-speed PID hold, and Mach-E/Lightning EV braking.",
   "notes": "Experimental vehicle port for StarPilot testing. Preserves stock BluePilot Curvature, BluePilot Angle, and StarPilot Controller unchanged (including original StarPilot defaults) and adds Stratosphere as an opt-in 4th choice under Galaxy -> Ford Controller. Selecting Stratosphere enables standalone Stratosphere lateral (with native 100 Hz CD6 Panda safety on Aviator MK2 and Explorer MK6) and standalone Stratosphere longitudinal. Includes signed AGNOS Panda firmware receipts for C3, C3 paired, C3X, and C4. To revert, switch Ford Controller back to StarPilot or BluePilot and Vehicle Settings back to Auto, disable or uninstall this module while parked, and restart.",
   "experimental": true,
-  "base": "ffa4bb8c0b990304d4cf354655291582b6508cee",
+  "base": "cf374d30374325e8551115c96586fe3aa6e3b2ba",
   "requires": {
     "opendbc_repo/opendbc/car/ford/aol.py": "f92d3f522160ac8ef01b38c867709a004302710f",
     "opendbc_repo/opendbc/car/ford/carcontroller.py": "8e9cd9ed7523b3d05f93e977e9fa19f23aa785c3",
@@ -47,9 +47,9 @@
     ],
     "dashcam": false,
     "firmware": {
-      "panda": "14e32b944c70902b5a85d8b1dbc0ac1b595f724c9822e331a7f89d26d8e5019a",
-      "panda_h7": "a1a23b22fcf2480d8be142604c0e7bee3e712cf367bf56f341423ec7a9c2dc72",
-      "panda_paired": "a24ae6dd2cf8001194c878da62eb4ae736d56e323f65bf235ea107e301277fd1"
+      "panda": "b17938a233d5b17f1dae20b8632d7393757cdd302119277b259d50e0d038b1ca",
+      "panda_h7": "03b72c74c44d8de9714d993db9a4647c166fb57c581d8fcb14142a8797b14717",
+      "panda_paired": "08d0bd9e75443e635f64f7b53227929a00ed19164231745ac857642fa461aea5"
     }
   },
   "settings": [
