@@ -1,16 +1,15 @@
-"""ZeroG module settings reader for aviator-ford (read once at startup, safe fallback when inactive)."""
+"""ZeroG module settings reader for stratosphere-ford (read once at startup, safe defaults when inactive)."""
 from __future__ import annotations
 
-MODULE_ID = "aviator-ford"
+MODULE_ID = "stratosphere-ford"
 
 DEFAULTS = {
-  "stratosphere_enabled": True,
+  "cd6_100hz": True,
   "ice_non_wot_envelope": True,
   "ev_regen_first": True,
   "manual_turn_coast": True,
   "aviator_autotune": True,
   "steering_feel_pct": 100,
-  "angle_smoothing_pct": 40,
 }
 
 _CACHE: dict[str, object] | None = None
@@ -41,8 +40,8 @@ def load_settings(*, refresh: bool = False) -> dict[str, object]:
   return merged
 
 
-def stratosphere_enabled() -> bool:
-  return bool(load_settings()["stratosphere_enabled"])
+def cd6_100hz() -> bool:
+  return bool(load_settings()["cd6_100hz"])
 
 
 def ice_non_wot_envelope() -> bool:
@@ -64,10 +63,3 @@ def aviator_autotune() -> bool:
 def steering_feel_scale() -> float:
   pct = int(load_settings()["steering_feel_pct"])
   return max(0.88, min(1.12, pct / 100.0))
-
-
-def angle_smoothing() -> tuple[bool, float]:
-  pct = max(0, min(100, int(load_settings()["angle_smoothing_pct"])))
-  if pct <= 0:
-    return False, 1.0
-  return True, round(1.0 + 1.5 * (pct / 100.0), 3)

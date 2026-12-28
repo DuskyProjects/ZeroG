@@ -30,7 +30,7 @@ from dataclasses import dataclass
 import math
 from typing import Any
 
-from opendbc.bluepilot_lateral.core.lateral_curv_ext import LateralResult
+from opendbc.car.ford.stratosphere_lateral import StratosphereLateralResult as LateralResult
 from opendbc.bluepilot_lateral.core.values_ext import (
   ANGLE_GAIN_CAN,
   ANGLE_GAIN_CANFD_BOF,
@@ -40,7 +40,13 @@ from opendbc.bluepilot_lateral.core.values_ext import (
   BP_ANGLE_LIMITS,
   LANE_CHANGE_FACTOR_BP,
 )
+from opendbc.car.lateral import AngleSteeringLimits
 from openpilot.starpilot.car.ford import zerog_prefs as _zerog_prefs
+BP_ANGLE_LIMITS_100HZ = AngleSteeringLimits(
+  0.02,
+  ([5, 16, 25], [0.0005, 0.00024, 0.000016]),
+  ([5, 16, 25], [0.0005, 0.00028, 0.000036]),
+)
 from opendbc.bluepilot_lateral.params.manifest import default, value
 from opendbc.car import DT_CTRL
 from opendbc.car.ford.values import CAR, CarControllerParams, FORD_ANGLE_CARS, FORD_NEXTEER_T3T6_CD6_CARS, FordFlags
@@ -343,7 +349,7 @@ class FordPlatformModel:
 MODEL_CD6_100HZ = FordPlatformModel(
   family="cd6_100hz",
   is_cd6=True,
-  steer_step=CarControllerParams.STEER_STEP,
+  steer_step=1,
   plant_config=DEFAULT_AVIATOR_PLANT_CONFIG,
   gain_low_c_high_v=0.93,
   gain_high_c_high_v=1.01,
@@ -837,7 +843,7 @@ class ExactFopdtInverseFF:
 class StratosphereController:
   """Clean-sheet Ford/Lincoln angle-steering controller powered by exact FOPDT plant inversion."""
 
-  def __init__(self, CP, inputs, shared):
+  def __init__(self, CP, inputs, shared, *, cd6_100hz_latched: bool = False):
     self.CP = CP
     fp = str(getattr(CP, "carFingerprint", ""))
     self.platform: FordPlatformModel = platform_model_for(fp)
@@ -846,12 +852,13 @@ class StratosphereController:
     self._is_nexteer_eps: bool = fp in FORD_NEXTEER_T3T6_CD6_CARS
     self._supports_autotune: bool = fp in FORD_ANGLE_CARS
 
-    self._steer_step: int = self.platform.steer_step
+    self._cd6_100hz_latched: bool = bool(cd6_100hz_latched and self._is_cd6)
+    self._steer_step: int = 1 if self._cd6_100hz_latched else CarControllerParams.STEER_STEP
     self._steer_dt: float = self._steer_step * DT_CTRL
     self._cadence_scale: float = self._steer_dt / _BASE_STEER_DT
     self._stall_blip_frames: int = int(round(0.30 / self._steer_dt))
     self._recovery_ramp_frames: int = int(round(0.50 / self._steer_dt))
-    self._angle_limits = BP_ANGLE_LIMITS
+    self._angle_limits = BP_ANGLE_LIMITS_100HZ if self._cd6_100hz_latched else BP_ANGLE_LIMITS
     self._zg_feel_scale: float = _zerog_prefs.steering_feel_scale()
     self._zg_manual_turn_coast: bool = _zerog_prefs.manual_turn_coast()
 
@@ -1031,7 +1038,7 @@ class StratosphereController:
       self.angle_stall_blip_active = False
       self.recovery_ramp_frames_left = 0
       self.reset_control_state(current_curvature)
-      return LateralResult(0.0, 0.0, 0.0, 0.0, 0, 1, 0.0)
+      return LateralResult(0.0, 0.0, 0.0, 0.0, 0, 1, 0.0, 0)
 
     # Human turn override detector (sustained driver press + large wheel angle -> mode 0 reset).
     # Also yield rapidly (0.15 s) on clear low/mid-speed hard manual turns (< 40 mph): blinker
@@ -1040,7 +1047,7 @@ class StratosphereController:
     # Keep Mode 0 held through manual unwind until the wheel is back < 45 deg and driver releases
     # steering torque, then re-enter cleanly with Nexteer ramp_type=3.
     human_turn_raw = self.shared.human_turn_detector.update(
-      True, CS.out.steeringPressed, CS.out.steeringAngleDeg,
+      True, CS.out.steeringPressed, CS.out.steeringAngleDeg, dt=self._steer_dt,
     )
     ang_deg = float(CS.out.steeringAngleDeg)
     blinker_turn = (
@@ -1096,7 +1103,7 @@ class StratosphereController:
       self.angle_stall_blip_active = False
       self.recovery_ramp_frames_left = 0
       self.reset_control_state(current_curvature)
-      return LateralResult(0.0, 0.0, 0.0, 0.0, 0, 1, 0.0)
+      return LateralResult(0.0, 0.0, 0.0, 0.0, 0, 1, 0.0, 0)
 
     # Proactive CAN-FD hand-off blip (mirrors BluePilot LateralAngleExt):
     # Sustaining a sub-45-deg press or LimitWithDriverActive (pscm_lim == 3) puts CAN-FD PSCMs
@@ -1135,7 +1142,7 @@ class StratosphereController:
       self.bp_curvature_rate_limited = False
       self.shared.bp_curvature_deviation_limited = False
       self.reset_control_state(current_curvature)
-      return LateralResult(0.0, 0.0, 0.0, 0.0, 0, 1, 0.0)
+      return LateralResult(0.0, 0.0, 0.0, 0.0, 0, 1, 0.0, 0)
     self.angle_stall_blip_active = False
 
     # 1. Lane change detection (preserve 100% of road curvature; scale ONLY lane-change delta)
@@ -1450,6 +1457,7 @@ class StratosphereController:
     else:
       self._canfd_atten_hold_s = 0.0
 
+    range_max = int(_clip(round(v_ego) * 2, 12, 60)) if self._is_cd6 else 0
     if self._is_cd6 and self.recovery_ramp_frames_left > 0:
       self.recovery_ramp_frames_left -= 1
       ramp_type = 3
@@ -1530,4 +1538,5 @@ class StratosphereController:
       ramp_type=ramp_type,
       precision_type=self.shared.precision_type,
       lateralUncertainty=0.0,
+      range_max=range_max,
     )

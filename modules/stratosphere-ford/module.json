@@ -1,13 +1,14 @@
 {
-  "id": "aviator-ford",
-  "name": "AviatorPilot Ford & Lincoln",
+  "id": "stratosphere-ford",
+  "name": "Stratosphere Ford & Lincoln",
   "version": "1.0.0",
   "author": "DuskyProjects",
-  "description": "Stratosphere lateral steering, Lincoln Aviator MK2 and Navigator MK4 support, natural 10-speed Ford ICE acceleration envelope, exact set-speed hold, Mach-E and Lightning regen-first braking, and Nexteer EPS health protection using stock StarPilot Panda firmware.",
-  "notes": "Experimental vehicle port for Ford and Lincoln angle-steering models on StarPilot testing. Uses stock StarPilot Panda firmware (20 Hz safety, no Panda board reflash). Includes Ford-gated shared replacements in longcontrol.py and longitudinal_planner.py that leave non-Ford vehicles on stock StarPilot behavior. Configure options under Galaxy -> Settings -> ZeroG -> AviatorPilot Ford & Lincoln and restart while parked. To revert, switch Vehicle Settings back to Auto, disable or uninstall this module, and restart while parked.",
+  "description": "Standalone Stratosphere lateral and longitudinal controller for Ford and Lincoln with native 100 Hz CD6 Panda safety, Lincoln Aviator MK2 and Navigator MK4 support, natural 10-speed ICE shifting, set-speed PID hold, and Mach-E/Lightning EV braking.",
+  "notes": "Experimental vehicle port for StarPilot testing. Preserves stock BluePilot Curvature, BluePilot Angle, and StarPilot Controller unchanged (including original StarPilot defaults) and adds Stratosphere as an opt-in 4th choice under Galaxy -> Ford Controller. Selecting Stratosphere enables standalone Stratosphere lateral (with native 100 Hz CD6 Panda safety on Aviator MK2 and Explorer MK6) and standalone Stratosphere longitudinal. Includes signed AGNOS Panda firmware receipts for C3, C3 paired, C3X, and C4. To revert, switch Ford Controller back to StarPilot or BluePilot and Vehicle Settings back to Auto, disable or uninstall this module while parked, and restart.",
   "experimental": true,
   "base": "8ec6264df44fe39342ca7e9900a5eaacced56221",
   "requires": {
+    "opendbc_repo/opendbc/car/ford/aol.py": "f92d3f522160ac8ef01b38c867709a004302710f",
     "opendbc_repo/opendbc/car/ford/carcontroller.py": "8e9cd9ed7523b3d05f93e977e9fa19f23aa785c3",
     "opendbc_repo/opendbc/car/ford/carstate.py": "296b8752aef0ff72b02a0a9394607fd40e070a47",
     "opendbc_repo/opendbc/car/ford/discovery.py": "f86fe467f16a7fe8a5486b50f37901253f47c15c",
@@ -18,11 +19,13 @@
     "opendbc_repo/opendbc/car/ford/values.py": "6645862aee1e88bebb581f82ec614917fa81a266",
     "opendbc_repo/opendbc/car/torque_data/override.toml": "a9c04f721dcb9acc4061d3ba4f3f72e7a6276488",
     "opendbc_repo/opendbc/dbc/ford_lincoln_base_pt.dbc": "56c174be142d33d98fedd2df3113e6ad42da273f",
+    "opendbc_repo/opendbc/safety/modes/ford.h": "7e4ae0fb8cb7fe01222d6806079451a6e3f1b3be",
+    "opendbc_repo/opendbc/safety/modes/ford_param.h": "b82e02f2904857e606177caffb0236bce448a8cc",
+    "openpilot/selfdrive/car/card.py": "5728d9257706b90ff12e09fda1946f6a1b63b8a8",
     "openpilot/selfdrive/controls/lib/longcontrol.py": "e17e92cc6dbceacf2ca24c750830ab2c16b3768c",
     "openpilot/selfdrive/controls/lib/longitudinal_planner.py": "80f0f77eb29b2553858c28845d0062c0cfe7b5d6",
     "openpilot/starpilot/car/ford/bluepilot.py": "b65060dc2df5695bb503f9a91dc7d11eb0125534",
-    "openpilot/starpilot/car/ford/controller_selection.py": "1520983a552121b3f56b149c1fffd576cfb9a630",
-    "openpilot/starpilot/car/ford/starpilot_controller.py": "c2ce57f9b4eee87f99c9954dd35b481e1ac0591e"
+    "openpilot/starpilot/car/ford/controller_selection.py": "1520983a552121b3f56b149c1fffd576cfb9a630"
   },
   "port": {
     "platforms": [
@@ -43,43 +46,47 @@
       "FORD_MONDEO_MK5"
     ],
     "dashcam": false,
-    "firmware": {}
+    "firmware": {
+      "panda": "644aeefc29c871419e37bfaeef68ec907fb2d776837fc0299d0e6550d3deeb13",
+      "panda_h7": "f60160a7773ac76d80c8161ed5214ad41e92b01a5889ff5c6b4ad3297e5eec3b",
+      "panda_paired": "10ab823cc6f01cd3260060db80f46901fc2269009c4eec6288b918b08487f26f"
+    }
   },
   "settings": [
     {
-      "id": "stratosphere_enabled",
+      "id": "cd6_100hz",
       "type": "toggle",
-      "label": "Stratosphere steering controller",
+      "label": "CD6 100 Hz steering (Aviator / Explorer)",
       "default": true,
-      "description": "Use the unified Stratosphere FOPDT physics steering controller on supported Ford and Lincoln angle platforms."
+      "description": "Use native 100 Hz CD6 Panda safety and step-edge rounding on Lincoln Aviator MK2 and Ford Explorer MK6 when Stratosphere is selected (applies at next startup)."
     },
     {
       "id": "ice_non_wot_envelope",
       "type": "toggle",
       "label": "Ford ICE non-WOT shift envelope",
       "default": true,
-      "description": "Keep 10R60 and 10R80 gas transmissions inside a natural non-WOT acceleration curve for smooth upshifts."
+      "description": "Keep 10R60 and 10R80 gas transmissions inside a natural non-WOT acceleration curve when Stratosphere is selected."
     },
     {
       "id": "ev_regen_first",
       "type": "toggle",
       "label": "Ford EV regen-first braking",
       "default": true,
-      "description": "Use the full stock-safe motor regen band before asserting friction brakes on Mach-E and F-150 Lightning."
+      "description": "Use the full stock-safe motor regen band before asserting friction brakes on Mach-E and F-150 Lightning when Stratosphere is selected."
     },
     {
       "id": "manual_turn_coast",
       "type": "toggle",
       "label": "Zero-brake manual turn coast",
       "default": true,
-      "description": "Release throttle to neutral coast and yield EPS smoothly when making sharp manual turns."
+      "description": "Release throttle to neutral coast and yield EPS smoothly during sharp manual turns when Stratosphere is selected."
     },
     {
       "id": "aviator_autotune",
       "type": "toggle",
       "label": "Bounded steering AutoTune",
       "default": true,
-      "description": "Allow online FOPDT steering AutoTune within conservative platform bounds when StarPilot learning is on."
+      "description": "Allow online FOPDT steering AutoTune within conservative platform bounds when Stratosphere and StarPilot learning are active."
     },
     {
       "id": "steering_feel_pct",
@@ -90,16 +97,6 @@
       "step": 1,
       "default": 100,
       "description": "Fine-tune Stratosphere steering lookahead gain from 88% to 112%."
-    },
-    {
-      "id": "angle_smoothing_pct",
-      "type": "slider",
-      "label": "Angle smoothing strength (%)",
-      "min": 0,
-      "max": 100,
-      "step": 5,
-      "default": 40,
-      "description": "Command-path anti-weave damping strength on Ford angle steering (0% disables smoothing)."
     }
   ]
 }

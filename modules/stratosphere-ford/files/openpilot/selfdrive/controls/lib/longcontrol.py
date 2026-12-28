@@ -4,6 +4,11 @@ from openpilot.common.realtime import DT_CTRL
 from openpilot.starpilot.longitudinal.lead_takeoff_preferences import MAX_ACCEL as TAKEOFF_ACCEL_MAX
 from openpilot.selfdrive.controls.lib.drive_helpers import CONTROL_N
 from openpilot.common.pid import PIDController
+try:
+  from openpilot.starpilot.car.ford.controller_selection import stratosphere_selected as _ford_stratosphere_selected
+except Exception:
+  def _ford_stratosphere_selected(_cp, _params=None, *, refresh=False):
+    return False
 from openpilot.common.scalar_clip import clip_float64
 from openpilot.selfdrive.modeld.constants import ModelConstants
 from openpilot.starpilot.longitudinal.extension import LongitudinalContext, create_extension
@@ -55,6 +60,7 @@ class LongControl:
                               else (CP.longitudinalTuning.kiBP, CP.longitudinalTuning.kiV)),
                              rate=1 / DT_CTRL)
     self.last_output_accel = 0.0
+    self._stratosphere_ford = bool(getattr(CP, 'brand', '') == 'ford' and _ford_stratosphere_selected(CP))
     self.takeoff_start = TakeoffStart() if takeoff_eligible(CP) else None
     self.takeoff_starting = False
 
@@ -127,7 +133,7 @@ class LongControl:
         a_target = self.extension.target(a_target, CS, should_stop, self.last_output_accel, context)
       error = a_target - CS.aEgo
       feedforward, extension_freeze, ford_freeze = a_target, False, False
-      if getattr(self.CP, 'brand', '') == 'ford':
+      if self._stratosphere_ford:
         if CS.standstill and a_target > 0.0:
           ford_freeze = True
           if self.pid.i > 0.0:

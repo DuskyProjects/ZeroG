@@ -11,8 +11,11 @@ from opendbc.car.ford.values import FORD_EV_CARS
 from opendbc.car.interfaces import ACCEL_MIN, ACCEL_MAX
 try:
   from openpilot.starpilot.car.ford import zerog_prefs as _ford_zerog_prefs
+  from openpilot.starpilot.car.ford.controller_selection import stratosphere_selected as _ford_stratosphere_selected
 except Exception:
   _ford_zerog_prefs = None
+  def _ford_stratosphere_selected(_cp, _params=None, *, refresh=False):
+    return False
 from opendbc.car.hyundai.values import CAR as HYUNDAI
 from opendbc.car.gm.values import NO_ACC_BOLT_CAR, bolt_pedal_regen_gear, is_bolt_pedal_profile
 from openpilot.starpilot.longitudinal.lead_takeoff_preferences import MAX_ACCEL as TAKEOFF_ACCEL_MAX
@@ -212,9 +215,10 @@ class LongitudinalPlanner:
     self.vision_stop_buffer = vision_stop_owner(CP)
     self.ford_stop_approach = ford_stop_owner(CP, STOP_DISTANCE - .5) or vw_stop_owner(CP, STOP_DISTANCE - .5)
     self.preap_adaptive = preap_adaptive_owner(CP)
-    self.ford_ice_accel_cap = bool(CP.brand == 'ford' and CP.carFingerprint not in FORD_EV_CARS)
+    self._stratosphere_ford = bool(CP.brand == 'ford' and _ford_stratosphere_selected(CP))
+    self.ford_ice_accel_cap = bool(self._stratosphere_ford and CP.carFingerprint not in FORD_EV_CARS)
     self._ford_ice_envelope_enabled = bool(self.ford_ice_accel_cap and (_ford_zerog_prefs is None or _ford_zerog_prefs.ice_non_wot_envelope()))
-    self._ford_manual_turn_coast = bool(CP.brand == 'ford' and (_ford_zerog_prefs is None or _ford_zerog_prefs.manual_turn_coast()))
+    self._ford_manual_turn_coast = bool(self._stratosphere_ford and (_ford_zerog_prefs is None or _ford_zerog_prefs.manual_turn_coast()))
 
   def update(self, sm, *, cruise_ceiling: CruiseCeiling | None = None,
              profile_tuning: ProfileTuning | None = None, curve_ceiling: CurveCeiling | None = None,
@@ -244,7 +248,7 @@ class LongitudinalPlanner:
                                not has_lead)
     model_y_turn_takeoff = self.CP.carFingerprint == 'TESLA_MODEL_Y' and (
       sm['carState'].leftBlinker or sm['carState'].rightBlinker)
-    ford_low_speed_turn = bool(self.CP.brand == 'ford' and sm['carState'].vEgo < 12.0 and
+    ford_low_speed_turn = bool(self._stratosphere_ford and sm['carState'].vEgo < 12.0 and
                                (sm['carState'].leftBlinker or sm['carState'].rightBlinker))
     ford_manual_turn = False
     if self._ford_manual_turn_coast:
