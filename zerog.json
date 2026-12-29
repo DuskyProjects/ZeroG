@@ -31,7 +31,7 @@
     {
       "id": "stratosphere-ford",
       "name": "Stratosphere Ford & Lincoln",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "DuskyProjects",
       "description": "Standalone Stratosphere lateral and longitudinal controller for Ford and Lincoln with native 100 Hz CD6 Panda safety, Lincoln Aviator MK2 and Navigator MK4 support, natural 10-speed ICE shifting, set-speed PID hold, and Mach-E/Lightning EV braking.",
       "notes": "Experimental vehicle port for StarPilot testing. Preserves stock BluePilot Curvature, BluePilot Angle, and StarPilot Controller unchanged (including original StarPilot defaults) and adds Stratosphere as an opt-in 4th choice under Galaxy -> Ford Controller. Selecting Stratosphere enables standalone Stratosphere lateral (with native 100 Hz CD6 Panda safety on Aviator MK2 and Explorer MK6) and standalone Stratosphere longitudinal. Includes signed AGNOS Panda firmware receipts for C3, C3 paired, C3X, and C4. To revert, switch Ford Controller back to StarPilot or BluePilot and Vehicle Settings back to Auto, disable or uninstall this module while parked, and restart.",
@@ -453,7 +453,7 @@
     {
       "id": "stratosphere-system",
       "name": "Stratosphere Complete System",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "DuskyProjects",
       "description": "Complete Stratosphere experience on StarPilot testing: full C4 Umbra Home, C3X Nightfall, 41 re-paletted Umbra skin PNGs, winged-comma emblem, and Stratosphere onroad chrome bundled with the standalone Stratosphere Ford and Lincoln controller (lat + long + native 100 Hz CD6 Panda safety + signed AGNOS Panda firmware receipts).",
       "notes": "Experimental StarPilot ZeroG System package (catalog format 5). Bundles the full Stratosphere C4 Umbra and C3X Nightfall UI (including offroad Home, logo, and all 41 skins) together with everything in stratosphere-ford. Preserves stock BluePilot and StarPilot controllers unchanged and adds Stratosphere as an opt-in 4th choice under Galaxy -> Ford Controller. Requires at least 6 GB free on /data to build. To revert, switch Ford Controller back to StarPilot or BluePilot and Vehicle Settings back to Auto, disable or uninstall this module while parked, and restart.",
