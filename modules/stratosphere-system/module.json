@@ -6,7 +6,7 @@
   "description": "Complete Stratosphere experience on StarPilot testing: full C4 Umbra Home, C3X Nightfall, 41 re-paletted Umbra skin PNGs, winged-comma emblem, and Stratosphere onroad chrome bundled with the standalone Stratosphere Ford and Lincoln controller (lat + long + native 100 Hz CD6 Panda safety + signed AGNOS Panda firmware receipts).",
   "notes": "Experimental StarPilot ZeroG System package (catalog format 5). Bundles the full Stratosphere C4 Umbra and C3X Nightfall UI (including offroad Home, logo, and all 41 skins) together with everything in stratosphere-ford. Preserves stock BluePilot and StarPilot controllers unchanged and adds Stratosphere as an opt-in 4th choice under Galaxy -> Ford Controller. Requires at least 6 GB free on /data to build. To revert, switch Ford Controller back to StarPilot or BluePilot and Vehicle Settings back to Auto, disable or uninstall this module while parked, and restart.",
   "experimental": true,
-  "base": "596d6afe3602d9d6dab906cf001eef15244ffa58",
+  "base": "bd202c2b4346a1e2b8e24d36f9bea060aa076e4f",
   "requires": {
     "opendbc_repo/opendbc/car/ford/aol.py": "f92d3f522160ac8ef01b38c867709a004302710f",
     "opendbc_repo/opendbc/car/ford/carcontroller.py": "8e9cd9ed7523b3d05f93e977e9fa19f23aa785c3",
@@ -111,9 +111,9 @@
     "dashcam": false,
     "system": true,
     "firmware": {
-      "panda": "e9627a596ed511a87fc32e600fbae90039353a914b533b901a8114c9a233f45f",
-      "panda_h7": "508a1f6ebd0f2f5c25a70059982a8464bea0facae0ac80e398d3b85853276bc1",
-      "panda_paired": "8cf0a15d8469835b1db39e3787c07825096cba462a6aaa71fefc0a0c8cffd807"
+      "panda": "1211b68459edbf312dd35ff8aa159bd19e3d86a6308d01059eccd7b727fd505c",
+      "panda_h7": "fe6281f3707314d7c9af0091bebd96dad87fde06c9ff95979629c65d92f67606",
+      "panda_paired": "fd619d57add78b67b27dd504b04aedcc69b522a53199bb12daa2dfa9c2f44b9e"
     }
   },
   "settings": [
