@@ -77,9 +77,9 @@
         ],
         "dashcam": false,
         "firmware": {
-          "panda": "1211b68459edbf312dd35ff8aa159bd19e3d86a6308d01059eccd7b727fd505c",
-          "panda_h7": "fe6281f3707314d7c9af0091bebd96dad87fde06c9ff95979629c65d92f67606",
-          "panda_paired": "fd619d57add78b67b27dd504b04aedcc69b522a53199bb12daa2dfa9c2f44b9e"
+          "panda": "e405cf09251d1487451d12d6504b738327ff92af2d5e9087b48ba41be7b6e724",
+          "panda_h7": "da9659b51544343d3ae819a846c18026662ca3948e2708b105fc4fcafe9c6881",
+          "panda_paired": "a9753e10793cfa329398d451b13c894545aafd630a1bf3de8e4e08eef7f5ee76"
         }
       },
       "settings": [
@@ -563,9 +563,9 @@
         "dashcam": false,
         "system": true,
         "firmware": {
-          "panda": "1211b68459edbf312dd35ff8aa159bd19e3d86a6308d01059eccd7b727fd505c",
-          "panda_h7": "fe6281f3707314d7c9af0091bebd96dad87fde06c9ff95979629c65d92f67606",
-          "panda_paired": "fd619d57add78b67b27dd504b04aedcc69b522a53199bb12daa2dfa9c2f44b9e"
+          "panda": "e405cf09251d1487451d12d6504b738327ff92af2d5e9087b48ba41be7b6e724",
+          "panda_h7": "da9659b51544343d3ae819a846c18026662ca3948e2708b105fc4fcafe9c6881",
+          "panda_paired": "a9753e10793cfa329398d451b13c894545aafd630a1bf3de8e4e08eef7f5ee76"
         }
       },
       "settings": [
